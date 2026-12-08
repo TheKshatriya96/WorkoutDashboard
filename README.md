@@ -70,7 +70,7 @@ Google login and Sheets setup are in `docs/GOOGLE_LOGIN_AND_SHEETS.md`.
 The service worker cache version is defined at the top of `service-worker.js`:
 
 ```js
-const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-2';
+const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-3';
 ```
 
 Increment this value after changing cached files or replacing exercise images for a deployed build. Exercise images use cache-first loading so workouts remain reliable offline; changing the version replaces the old cache on the next deployment.
