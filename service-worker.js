@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'workout-dashboard-v2-2026-09-30-4';
+const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -88,16 +88,42 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.hostname.includes('supabase.co')) return;
   if (event.request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.includes('/assets/images/exercises/')) {
+  // Runtime configuration is generated during deployment. It must never be
+  // served from Cache Storage because an older deployment may have cached a
+  // missing or outdated config response.
+  if (url.pathname.endsWith('/assets/js/config.js')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
+  // Prefer the latest HTML when online, while retaining an offline fallback.
+  if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then(cache => cache.put('./index.html', clone));
+          }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  if (url.pathname.includes('/assets/images/exercises/')) {
+    event.respondWith(
+      caches.match(event.request)
+        .then(cached => cached || fetch(event.request).then(response => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+          }
+          return response;
+        }))
     );
     return;
   }
@@ -106,10 +132,11 @@ self.addEventListener('fetch', event => {
     caches.match(event.request)
       .then(cached => cached || fetch(event.request)
         .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));
+          }
           return response;
         }))
-      .catch(() => caches.match('./index.html'))
   );
 });
