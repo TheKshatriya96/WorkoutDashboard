@@ -32,11 +32,11 @@ window.SUPABASE_CONFIG = {
 };
 ```
 
-The anon key is safe to ship in frontend code only because Row Level Security restricts every row to `auth.uid() = user_id`. Never put a service-role key, GitHub token, or database password in this project.
+The anon key is safe to ship in frontend code only because Row Level Security requires both the matching user ID and the allowed Gmail claim. Never put a service-role key, GitHub token, database password or Google client secret in this project.
 
 ## 3. Authentication
 
-The app uses email magic-link auth. Enter your email in Settings after Supabase is configured. The dashboard remains usable in Local only mode if you are logged out or offline.
+The app uses Google OAuth for `swaraje.maratha@gmail.com`, with an email magic-link fallback. Follow `GOOGLE_LOGIN_AND_SHEETS.md` to configure the Google provider, production redirect URL and database-policy migration. The dashboard remains usable locally if you are logged out or offline.
 
 ## 4. Sync behavior
 
@@ -44,4 +44,6 @@ The app uses email magic-link auth. Enter your email in Settings after Supabase 
 - Each local write also enters `syncQueue`.
 - When online and authenticated, pending queue items are upserted to Supabase.
 - Custom audio files stay local and are not synced.
+- The Supabase access and refresh session is stored in IndexedDB and survives browser restarts until dashboard Logout.
 - Sync status is shown as Local only, Supabase ready, Syncing, Synced, Offline or Sync error.
+- Google Sheets is a read-only mirror of Supabase; it is refreshed by the private Apps Script in `google-sheets-sync/Code.gs`.

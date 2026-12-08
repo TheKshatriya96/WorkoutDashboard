@@ -63,7 +63,7 @@
     .tracker-top strong { display: block; font-size: 1rem; }
     .tracker-top span, .previous { color: var(--muted); font-size: .82rem; line-height: 1.35; }
     .rep-stepper { display: grid; grid-template-columns: 48px 72px 48px auto; align-items: center; gap: 8px; }
-    .rep-stepper button, .complete-set, .tracker-actions button, .button-row button, .login-box button, .compact-form button, .button-stack button, .file-button, .mini-actions button, .timer-actions button {
+    .rep-stepper button, .complete-set, .tracker-actions button, .button-row button, .login-box button, .auth-box button, .compact-form button, .button-stack button, .file-button, .mini-actions button, .timer-actions button {
       min-height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: rgba(255,255,255,.07); cursor: pointer; font-weight: 800;
     }
     .rep-stepper output { min-height: 48px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.05); font-size: 1.25rem; font-weight: 850; }
@@ -156,6 +156,17 @@
     .toggle-row input { width: 22px; height: 22px; accent-color: var(--accent); }
     .button-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .login-box { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+    .auth-box { display: grid; gap: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.04); padding: 14px; margin-top: 4px; }
+    .auth-box h3 { margin: 2px 0 6px; font-size: 1rem; }
+    .auth-copy { margin: 0 0 12px; color: var(--muted); font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .google-login { width: 100%; background: #fff !important; color: #202124 !important; border-color: #dadce0 !important; }
+    .login-fallback { margin-top: 10px; color: var(--muted); font-size: .82rem; }
+    .login-fallback summary { cursor: pointer; }
+    .login-fallback .login-box { margin-top: 10px; }
+    .auth-account { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .auth-account strong { display: block; overflow-wrap: anywhere; }
+    .auth-account button { flex: 0 0 auto; }
+    .sheet-link { display: block; color: var(--accent); font-size: .84rem; font-weight: 800; text-decoration: none; border-top: 1px solid var(--line); padding-top: 12px; }
     .settings-note { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 14px 0 0; }
     .toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 50; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; background: var(--text); color: var(--accent-ink); border-radius: 999px; padding: 10px 14px; font-weight: 850; transition: .2s ease; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }

@@ -296,7 +296,11 @@
   }
 
   async function getSyncQueue() {
-    return WorkoutDB.getByIndex('syncQueue', 'status', 'pending');
+    const [pending, failed] = await Promise.all([
+      WorkoutDB.getByIndex('syncQueue', 'status', 'pending'),
+      WorkoutDB.getByIndex('syncQueue', 'status', 'error')
+    ]);
+    return [...pending, ...failed];
   }
 
   window.StorageAdapter = {
