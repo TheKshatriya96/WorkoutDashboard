@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-2';
+const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-3';
 const APP_SHELL = [
   './',
   './index.html',
