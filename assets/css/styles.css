@@ -157,6 +157,7 @@
     .button-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .login-box { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
     .auth-box { display: grid; gap: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.04); padding: 14px; margin-top: 4px; }
+    .auth-box [hidden] { display: none !important; }
     .auth-box h3 { margin: 2px 0 6px; font-size: 1rem; }
     .auth-copy { margin: 0 0 12px; color: var(--muted); font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
     .google-login { width: 100%; background: #fff !important; color: #202124 !important; border-color: #dadce0 !important; }
