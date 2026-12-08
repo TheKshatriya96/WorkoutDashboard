@@ -67,6 +67,7 @@ async function init() {
   state.settings = await StorageAdapter.getSettings();
   await SupabaseSync.init();
   await SupabaseSync.captureAuthFromUrl();
+  $('#sync-status').textContent = SupabaseSync.state.status;
   await restoreTimer();
 
   bindGlobalEvents();
