@@ -66,7 +66,12 @@ async function init() {
   await loadOptionalConfig();
   state.settings = await StorageAdapter.getSettings();
   await SupabaseSync.init();
-  await SupabaseSync.captureAuthFromUrl();
+  let authError = '';
+  try {
+    await SupabaseSync.captureAuthFromUrl();
+  } catch (error) {
+    authError = error.message;
+  }
   $('#sync-status').textContent = SupabaseSync.state.status;
   await restoreTimer();
 
@@ -77,6 +82,7 @@ async function init() {
   await renderProgress();
   renderSettings();
   registerServiceWorker();
+  if (authError) toast(authError);
 }
 
 async function loadOptionalConfig() {
@@ -94,6 +100,7 @@ function bindGlobalEvents() {
   document.addEventListener('pointerdown', unlockAudio, { once: true });
   document.addEventListener('click', handleWorkoutActions);
   document.addEventListener('sync-status-change', event => $('#sync-status').textContent = event.detail);
+  document.addEventListener('auth-state-change', renderAuthState);
 
   $('#settings-open').addEventListener('click', () => $('#settings-dialog').showModal());
   $('#settings-close').addEventListener('click', () => $('#settings-dialog').close());
@@ -640,6 +647,19 @@ function renderSettings() {
     toast('Custom sound saved');
   };
   $('#enable-notifications').onclick = enableNotifications;
+  renderAuthState();
+  $('#google-login').onclick = () => {
+    try {
+      SupabaseSync.signInWithGoogle();
+    } catch (error) {
+      toast(error.message);
+    }
+  };
+  $('#auth-logout').onclick = async () => {
+    await SupabaseSync.logout();
+    renderAuthState();
+    toast('Logged out on this browser');
+  };
   $('#supabase-login').onsubmit = async event => {
     event.preventDefault();
     const email = $('#supabase-email').value.trim();
@@ -651,6 +671,13 @@ function renderSettings() {
       toast(error.message);
     }
   };
+}
+
+function renderAuthState() {
+  const signedIn = Boolean(SupabaseSync.state.email);
+  $('#auth-signed-out').hidden = signedIn;
+  $('#auth-signed-in').hidden = !signedIn;
+  $('#auth-email').textContent = SupabaseSync.state.email || '';
 }
 
 async function saveSettingsFromPanel() {
