@@ -30,7 +30,9 @@ http://localhost:4173/
 - Workout sessions and history
 - Progress tab with weight logging and 30-day trend chart
 - JSON backup/import and CSV exports
-- Optional Supabase magic-link sync with Row Level Security
+- Persistent Google sign-in through Supabase, restricted to one Gmail account
+- Optional email magic-link fallback
+- Google Sheets progress mirror with a five-minute Apps Script trigger
 - PWA manifest and service worker for offline app shell
 
 ## IndexedDB stores
@@ -55,21 +57,23 @@ The app works in Local only mode until Supabase is configured.
 1. Run `supabase/schema.sql` in your Supabase SQL editor.
 2. Copy `assets/js/config.example.js` to `assets/js/config.js`.
 3. Add your project URL and public anon key.
-4. Use the Settings panel to send an email magic link.
+4. Configure Google OAuth and use **Continue with Google** in Settings.
 
 Do not put service-role keys, GitHub tokens, database passwords, exports or personal backups in frontend code.
 
 Full setup notes are in `docs/SUPABASE_SETUP.md`.
+
+Google login and Sheets setup are in `docs/GOOGLE_LOGIN_AND_SHEETS.md`.
 
 ## PWA cache updates
 
 The service worker cache version is defined at the top of `service-worker.js`:
 
 ```js
-const CACHE_VERSION = 'workout-dashboard-v2-2026-09-30-4';
+const CACHE_VERSION = 'workout-dashboard-v2-2026-12-08-2';
 ```
 
-Increment this value after changing cached files or replacing exercise images for a deployed build. Exercise images use a network-first strategy with cache fallback so replacements are not kept stale forever.
+Increment this value after changing cached files or replacing exercise images for a deployed build. Exercise images use cache-first loading so workouts remain reliable offline; changing the version replaces the old cache on the next deployment.
 
 ## Replace exercise images
 
