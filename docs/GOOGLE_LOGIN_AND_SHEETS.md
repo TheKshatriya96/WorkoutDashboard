@@ -2,14 +2,14 @@
 
 The production dashboard is `https://thekshatriya96.github.io/WorkoutDashboard/`.
 
-The login is restricted in both the browser and the database policies to `swaraje.maratha@gmail.com`. The browser stores the Supabase access and refresh session in IndexedDB. It remains signed in across browser restarts until the dashboard's Logout button is used. Logging out of Gmail in another tab does not revoke the Supabase session.
+The login is restricted in both the browser and the database policies to `96km.otion@gmail.com`. The browser stores the Supabase access and refresh session in IndexedDB. It remains signed in across browser restarts until the dashboard's Logout button is used. Logging out of Gmail in another tab does not revoke the Supabase session.
 
 ## 1. Apply the database migration
 
 In Supabase, open SQL Editor and run:
 
 ```text
-supabase/migrations/20261208_google_account_allowlist.sql
+supabase/migrations/20261213_switch_allowed_google_account.sql
 ```
 
 This replaces the existing Row Level Security policies with policies that require both the matching Supabase user ID and the allowed email claim.
@@ -40,7 +40,7 @@ Open the `Workout Progress` spreadsheet, then Extensions > Apps Script.
 |---|---|
 | `SUPABASE_URL` | Your Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | The secret service-role key from Supabase |
-| `WORKOUT_USER_EMAIL` | `swaraje.maratha@gmail.com` |
+| `WORKOUT_USER_EMAIL` | `96km.otion@gmail.com` |
 | `SPREADSHEET_ID` | `17OhVLzhgTqZMNqrt9pXvrgXzdiyszles4v0GA442130` |
 
 4. Select `setupWorkoutSync` and click Run.
