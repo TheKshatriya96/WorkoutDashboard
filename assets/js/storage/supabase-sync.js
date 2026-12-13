@@ -1,5 +1,5 @@
 (function () {
-  const ALLOWED_EMAIL = 'swaraje.maratha@gmail.com';
+  const ALLOWED_EMAIL = '96km.otion@gmail.com';
   const SESSION_KEY = 'supabase-session';
   const REFRESH_MARGIN_MS = 60 * 1000;
 
