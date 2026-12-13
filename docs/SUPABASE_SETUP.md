@@ -36,7 +36,7 @@ The anon key is safe to ship in frontend code only because Row Level Security re
 
 ## 3. Authentication
 
-The app uses Google OAuth for `swaraje.maratha@gmail.com`, with an email magic-link fallback. Follow `GOOGLE_LOGIN_AND_SHEETS.md` to configure the Google provider, production redirect URL and database-policy migration. The dashboard remains usable locally if you are logged out or offline.
+The app uses Google OAuth for `96km.otion@gmail.com`, with an email magic-link fallback. Follow `GOOGLE_LOGIN_AND_SHEETS.md` to configure the Google provider, production redirect URL and database-policy migration. The dashboard remains usable locally if you are logged out or offline.
 
 ## 4. Sync behavior
 
